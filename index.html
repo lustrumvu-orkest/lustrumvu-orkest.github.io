@@ -1,23 +1,191 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="winter">
 <head>
-    <meta charset="UTF-8">
-    <title>Lustrum VU-Orkest 2027</title>
-    <link rel="stylesheet" type="text/css" href="contact.css">
-    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lustrum VU-Orkest 2027</title>
+<link rel="icon" type="image/x-icon" href="img/favicon.ico">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="centered-text">
-        <h1>Lustrum VU-Orkest 2027</h1>
-        <br>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="events.html">Events</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-    </div>   
+
+<header>
+  <button class="theme" id="theme" type="button">Zomer</button>
+  <h1>LUSTRUM<br>VU-Orkest 2027</h1>
+  <span class="slogan">Feest!</span>
+  <nav>
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="events.html">Evenement</a></li>
+      <li><a href="about.html">Over</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="cd-title">
+    <p id="cd-title">Het feest begint over</p>
+    <div class="units-wrap">
+      <div class="staff" id="staff" aria-hidden="true"></div>
+      <div class="units" role="timer" aria-live="off">
+        <div class="unit"><span class="num" id="d">--</span><span class="lbl">dagen</span></div>
+        <div class="unit"><span class="num" id="h">--</span><span class="lbl">uur</span></div>
+        <div class="unit"><span class="num" id="m">--</span><span class="lbl">minuten</span></div>
+        <div class="unit"><span class="num" id="s">--</span><span class="lbl">seconden</span></div>
+      </div>
+    </div>
+    <p class="when" id="when"></p>
+  </section>
+
+  <section class="gift-section" aria-labelledby="gift-title">
+    <h2 id="gift-title">Een nieuwjaarskado</h2>
+    <p id="gift-sub">Er zit iets voor je ingepakt. Je kunt het openen over</p>
+    <div class="gift-count" id="gc" role="timer" aria-live="off">--</div>
+
+    <div class="stage">
+      <button class="gift" id="gift" aria-disabled="true" aria-label="Nieuwjaarskado, nog niet klaar om te openen">
+        <span class="box"></span>
+        <span class="lid"><i></i></span>
+        <span class="lock" aria-hidden="true">🔒</span>
+      </button>
+    </div>
+    <p class="hint" id="hint">Nog even geduld. Eerst aftellen!</p>
+
+    <div class="card-wrap" id="cardWrap">
+      <article class="card">
+        <h2>Gelukkig nieuwjaar <br> VU-Orkest!</h2>
+        <p>Dit is ons lustrumjaar. We kijken er enorm naar uit om er een groot feest van te maken.</p>
+        <p>Houd je agenda vrij. Er zijn concerten, verrassingen en een paar dingen die we nog niet kunnen verklappen.</p>
+
+        <p class="slogan">Feest!</p>
+        <p>The Lustrumcommissie</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>© VU-Orkest · Lustrum 2027</footer>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="config.js"></script>
+<script>
+/* Test the present early with ?open, and the summer theme with ?theme=zomer */
+const FORCE_OPEN = new URLSearchParams(location.search).has("open");
+const PRESENT_AT = new Date(PRESENT_DATE);
+const EVENT_LIST = EVENTS.map(e => ({ label: e.label, at: new Date(e.date) }));
+const DONE = {};
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const COLORS = ["#ff3b1f","#f7de5a","#9ccc33","#1a82c4","#ff9ccd"];
+
+/* theme: winter by default, toggle to zomer */
+const root = document.documentElement;
+function setTheme(t){
+  root.dataset.theme = t;
+  $("theme").textContent = t === "winter" ? "Zomer" : "Winter";
+  $("theme").setAttribute("aria-label", "Switch to " + (t === "winter" ? "summer" : "winter") + " theme");
+}
+setTheme(new URLSearchParams(location.search).get("theme") === "zomer" ? "zomer" : "winter");
+$("theme").addEventListener("click", () => setTheme(root.dataset.theme === "winter" ? "zomer" : "winter"));
+
+/* notes on the staff: dots sit on the lines and in the spaces, like notes in a music bar */
+(function(){
+  const staff = $("staff");
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 70; i++){
+    const e = document.createElement("i");
+    const step = Math.floor(rnd() * 9);               // 0-8: lines and spaces of the staff
+    e.style.left = (4 + rnd() * 92) + "%";
+    e.style.top = `calc(var(--gap) * ${step} / 2 + 1.5px)`;
+    e.style.background = COLORS[i % 5];
+    staff.appendChild(e);
+  }
+})();
+
+function parts(ms){
+  const t = Math.max(0, Math.floor(ms / 1000));
+  return {d:Math.floor(t/86400), h:Math.floor(t%86400/3600), m:Math.floor(t%3600/60), s:t%60};
+}
+
+/* the countdown aims at the first event that hasn't happened yet */
+function nextEvent(now){
+  return EVENT_LIST.find(e => e.at - now > 0) || null;
+}
+
+const gift = $("gift");
+let ready = false, opened = false, shown;
+
+function tick(){
+  const now = Date.now();
+  const next = nextEvent(now);
+
+  if (next){
+    if (next !== shown){
+      shown = next;
+      $("cd-title").textContent = next.label;
+      $("when").textContent = next.at.toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
+    }
+    const a = parts(next.at - now);
+    $("d").textContent = a.d; $("h").textContent = pad(a.h); $("m").textContent = pad(a.m); $("s").textContent = pad(a.s);
+  } else if (shown !== DONE){
+    shown = DONE;
+    $("cd-title").textContent = ALL_DONE_LABEL;
+    $("when").textContent = "";
+    $("d").textContent = "00"; $("h").textContent = "00"; $("m").textContent = "00"; $("s").textContent = "00";
+  }
+
+  const left = PRESENT_AT - now;
+  if ((left <= 0 || FORCE_OPEN) && !ready){
+    ready = true;
+    gift.classList.add("ready");
+    gift.setAttribute("aria-disabled","false");
+    gift.setAttribute("aria-label","Nieuwjaarskado, open het");
+    $("gift-sub").textContent = "Het is zover!";
+    $("gc").textContent = "Klik op het kado";
+    $("hint").textContent = "";
+  } else if (!ready){
+    const p = parts(left);
+    $("gc").textContent = `${p.d}d ${pad(p.h)}u ${pad(p.m)}m ${pad(p.s)}s`;
+  }
+}
+tick(); setInterval(tick, 1000);
+
+gift.addEventListener("click", () => {
+  if (!ready){ $("hint").textContent = "Nog niet! Het is ingepakt met een reden..."; return; }
+  if (opened) return;
+  opened = true;
+  gift.classList.remove("ready"); gift.classList.add("open");
+  gift.setAttribute("aria-label","Nieuwjaarskado, geopend");
+  setTimeout(() => {
+    $("cardWrap").classList.add("show");
+    $("cardWrap").scrollIntoView({behavior:"smooth", block:"center"});
+  }, 500);
+  burst();
+});
+
+/* confetti burst: round dots, like the logo */
+const cv = $("confetti"), cx = cv.getContext("2d");
+function size(){ cv.width = innerWidth; cv.height = innerHeight; }
+size(); addEventListener("resize", size);
+function burst(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = gift.getBoundingClientRect();
+  const ps = Array.from({length:150}, (_, i) => ({
+    x:r.left + r.width/2, y:r.top + 40, vx:(Math.random()-.5)*16, vy:-Math.random()*16-4,
+    r:5 + Math.random()*8, c:COLORS[i % 5]
+  }));
+  let frames = 0;
+  (function step(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    ps.forEach(p => {
+      p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy;
+      cx.beginPath(); cx.fillStyle = p.c; cx.arc(p.x,p.y,p.r,0,6.283); cx.fill();
+    });
+    if (++frames < 220) requestAnimationFrame(step); else cx.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+</script>
 </body>
 </html>
