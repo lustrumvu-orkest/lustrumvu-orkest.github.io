@@ -308,34 +308,20 @@ document.querySelectorAll("[data-ig]").forEach(a => a.href = INSTAGRAM_URL);
   addEventListener("resize", () => { setVh(); fitContent(); });
 })();
 
-/* Hero: meet de header en schaal de countdown in de ruimte eronder */
+
+/* Hero: meet alleen de header en de schermhoogte; de maten doet de CSS */
 (function(){
   const root = document.documentElement;
   const hdr = document.querySelector("header");
-  const fit = $("heroFit");
-  const inner = $("heroInner");
-
   const measure = () => {
     root.style.setProperty("--vh", innerHeight + "px");
     root.style.setProperty("--hdr", hdr.offsetHeight + "px");
   };
-
-  const fitHero = () => {
-    const avail = fit.clientHeight;      // ruimte onder de header
-    const natural = inner.offsetHeight;  // natuurlijke hoogte, zonder transform
-    if (!avail || !natural) return;
-    const s = Math.min(1, avail / natural);
-    inner.style.transform = `translateY(-50%) scale(${s})`;
-  };
-
   measure();
-  fitHero();
-  const ro = new ResizeObserver(() => { measure(); fitHero(); });
-  ro.observe(hdr);
-  ro.observe(fit);
-  ro.observe(inner);
-  addEventListener("resize", () => { measure(); fitHero(); });
+  addEventListener("resize", measure);
+  new ResizeObserver(measure).observe(hdr);
 })();
+
 
 </script>
 </body>
