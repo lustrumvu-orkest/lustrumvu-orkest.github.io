@@ -7,9 +7,10 @@
    Format: "YYYY-MM-DDTHH:MM:SS+01:00" (+01:00 in winter, +02:00 in summer) */
 const EVENTS = [
   { name: "Nieuwjaarskado", label: "Het lustrum begint over", date: "2027-01-01T00:00:00+01:00" },
-  // { name: "Eerste concert", label: "Het eerste concert begint over", date: "2027-03-20T20:00:00+01:00" },
-  // { name: "Amsterdam concert", label: "Het eerste concert begint over", date: "2027-03-20T20:00:00+01:00" },
-  // { name: "Gala", label: "Het lustrumgala begint over", date: "2027-06-12T20:00:00+02:00" },
+  { name: "Nieuwjaarsborrel", label: "De nieuwjaarsborrel is over", date: "2027-01-06T22:30:00+01:00" },
+  { name: "Concert Leiden", label: "Het concert in Leiden is over", date: "2027-02-01T20:00:00+01:00" },
+  { name: "Concert Amsterdam", label: "Het concert in Amsterdam is over", date: "2027-02-03T20:00:00+01:00" },
+  // { name: "Gala", label: "Het lustrumgala is over", date: "2027-06-12T20:00:00+02:00" },
 ];
 
 /* Shown when every event in the list is over */
