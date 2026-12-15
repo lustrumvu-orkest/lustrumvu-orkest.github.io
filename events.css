@@ -10,12 +10,14 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:1.3rem;line-height:1.35;letter-spacing:-.02em;overflow-x:hidden;transition:background .4s,color .4s}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+p{margin:.4rem 0}
 h1,h2,h3{font-weight:400;letter-spacing:-.052em;line-height:.95;margin:0}
+h1{font-size:clamp(2.6rem,6vw,6.5rem)}
+h2{font-size:clamp(2.2rem,4vw,3.8rem);margin-bottom:.4rem}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 
 /* header */
 header{position:relative;text-align:center;padding:2.5rem 1rem 0}
-h1{font-size:clamp(2.6rem,9vw,6.5rem)}
 .slogan{display:block;margin-top:.8rem;font-size:clamp(1.2rem,3vw,1.8rem);font-style:italic;color:var(--yellow)}
 [data-theme="zomer"] .slogan{color:var(--red)}
 nav ul{list-style:none;display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;padding:0;margin:1.6rem 0 0}

@@ -23,55 +23,66 @@
 
 <main>
   <section class="hero" aria-labelledby="cd-title">
-    <p id="cd-title">Het feest begint over</p>
-    <div class="units-wrap">
-      <div class="staff" id="staff" aria-hidden="true"></div>
-      <div class="units" role="timer" aria-live="off">
-        <div class="unit"><span class="num" id="d">--</span><span class="lbl">dagen</span></div>
-        <div class="unit"><span class="num" id="h">--</span><span class="lbl">uur</span></div>
-        <div class="unit"><span class="num" id="m">--</span><span class="lbl">minuten</span></div>
-        <div class="unit"><span class="num" id="s">--</span><span class="lbl">seconden</span></div>
+  <div class="hero-fit" id="heroFit">
+    <div class="hero-inner" id="heroInner">
+      <p id="cd-title">Het feest begint over</p>
+      <div class="units-wrap">
+        <div class="staff" id="staff" aria-hidden="true"></div>
+        <div class="units" role="timer" aria-live="off">
+          <div class="unit"><span class="num" id="d">--</span><span class="lbl">dagen</span></div>
+          <div class="unit"><span class="num" id="h">--</span><span class="lbl">uur</span></div>
+          <div class="unit"><span class="num" id="m">--</span><span class="lbl">minuten</span></div>
+          <div class="unit"><span class="num" id="s">--</span><span class="lbl">seconden</span></div>
+        </div>
       </div>
+      <p class="when" id="when"></p>
     </div>
-    <p class="when" id="when"></p>
-  </section>
+  </div>
+</section>
 
   <section class="gift-section" aria-labelledby="gift-title">
-    <h2 id="gift-title">Een nieuwjaarskado!</h2>
-    <p id="gift-sub">Je kunt het openen over</p>
-    <div class="gift-count" id="gc" role="timer" aria-live="off">--</div>
+    <div class="gift-fit" id="giftFit">
+      <div class="gift-inner" id="giftInner">
+        <h2 id="gift-title">Een nieuwjaarskado!</h2>
+        <p id="gift-sub">Je kunt het openen over</p>
+        <div class="gift-count" id="gc" role="timer" aria-live="off">--</div>
 
-    <div class="stage">
-      <button class="gift" id="gift" aria-disabled="true" aria-label="Nieuwjaarskado, nog niet klaar om te openen">
-        <span class="box"></span>
-        <span class="lid"><i></i></span>
-        <span class="lock" aria-hidden="true">🔒</span>
-      </button>
-    </div>
-    <p class="hint" id="hint">Nog even geduld. Eerst aftellen!</p>
+        <div class="stage">
+          <button class="gift" id="gift" aria-disabled="true" aria-label="Nieuwjaarskado, nog niet klaar om te openen">
+            <span class="box"></span>
+            <span class="lid"><i></i></span>
+            <span class="lock" aria-hidden="true">🔒</span>
+          </button>
 
-    <div class="card-wrap" id="cardWrap">
-      <article class="card">
-        <p>Leuk geprobeerd... ;)</p>
-      </article>
+          <div class="card-wrap" id="cardWrap">
+            <article class="card">
+              <p>Leuk geprobeerd... ;)</p>
+            </article>
+          </div>
+        </div>
+
+        <p class="hint" id="hint">Nog even geduld. Eerst aftellen!</p>
+      </div>
     </div>
   </section>
 
   <section class="ig" aria-labelledby="ig-title">
-    <h2 id="ig-title">Volg ons op Instagram</h2>
+    <div class="ig-fit" id="igFit">
+      <div class="ig-inner" id="igInner">
+        <h2 id="ig-title">Volg ons op Instagram</h2>
+        <a class="ig-btn" data-ig target="_blank" rel="noopener">Naar ons Instagram-account</a>
 
-    <div class="carousel" id="carousel">
-      <button class="car-btn" id="carPrev" type="button" aria-label="Vorige post">‹</button>
-      <div class="car-track" id="carTrack"></div>
-      <button class="car-btn" id="carNext" type="button" aria-label="Volgende post">›</button>
+        <div class="carousel" id="carousel">
+          <button class="car-btn" id="carPrev" type="button" aria-label="Vorige post">‹</button>
+          <div class="car-track" id="carTrack"></div>
+          <button class="car-btn" id="carNext" type="button" aria-label="Volgende post">›</button>
+        </div>
+      </div>
     </div>
-
-    <a class="ig-btn" data-ig target="_blank" rel="noopener">Naar ons Instagram-account</a>
+    <footer>© VU-Orkest · Lustrum 2027</footer>
+    <canvas id="confetti" aria-hidden="true"></canvas>
   </section>
 </main>
-
-<footer>© VU-Orkest · Lustrum 2027</footer>
-<canvas id="confetti" aria-hidden="true"></canvas>
 
 <script src="config.js"></script>
 <script>
@@ -112,7 +123,7 @@ $("theme").addEventListener("click", () => setTheme(root.dataset.theme === "wint
 (function(){
   const staff = $("staff");
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 70; i++){
+  for (let i = 0; i < 50; i++){
     const e = document.createElement("i");
     const step = Math.floor(rnd() * 9);               // 0-8: lines and spaces of the staff
     e.style.left = (4 + rnd() * 92) + "%";
@@ -179,9 +190,7 @@ gift.addEventListener("click", () => {
   gift.classList.remove("ready"); gift.classList.add("open");
   gift.setAttribute("aria-label","Nieuwjaarskado, geopend");
   setTimeout(() => {
-    $("cardWrap").classList.add("show");
-    $("cardWrap").scrollIntoView({behavior:"smooth", block:"center"});
-  }, 500);
+    $("cardWrap").classList.add("show");  }, 500);
   burst();
 });
 
@@ -254,6 +263,80 @@ document.querySelectorAll("[data-ig]").forEach(a => a.href = INSTAGRAM_URL);
   s.src = "https://www.instagram.com/embed.js";
   document.body.appendChild(s);
 })();
+
+(function(){
+  const fit = $("igFit");
+  const inner = $("igInner");
+
+  const setVh = () => document.documentElement.style.setProperty("--vh", innerHeight + "px");
+
+  const fitContent = () => {
+    const avail = fit.clientHeight;      // beschikbare hoogte
+    const natural = inner.offsetHeight;  // natuurlijke hoogte, negeert transforms
+    if (!avail || !natural) return;
+    const s = Math.min(1, avail / natural);
+    inner.style.transform = `translateY(-50%) scale(${s})`;
+  };
+
+  setVh();
+  fitContent();
+  new ResizeObserver(fitContent).observe(fit);
+  new ResizeObserver(fitContent).observe(inner);  // herberekenen als de embed laadt
+  addEventListener("resize", () => { setVh(); fitContent(); });
+})();
+
+/* Kadootjes-sectie: schermhoogte, inhoud schaalt mee */
+(function(){
+  const fit = $("giftFit");
+  const inner = $("giftInner");
+
+  const setVh = () => document.documentElement.style.setProperty("--vh", innerHeight + "px");
+
+  const fitContent = () => {
+    const avail = fit.clientHeight;
+    const natural = inner.offsetHeight;
+    if (!avail || !natural) return;
+    const s = Math.min(1, avail / natural);
+    inner.style.transform = `translateY(-50%) scale(${s})`;
+  };
+
+  setVh();
+  fitContent();
+  const ro = new ResizeObserver(fitContent);
+  ro.observe(fit);
+  ro.observe(inner);
+  addEventListener("resize", () => { setVh(); fitContent(); });
+})();
+
+/* Hero: meet de header en schaal de countdown in de ruimte eronder */
+(function(){
+  const root = document.documentElement;
+  const hdr = document.querySelector("header");
+  const fit = $("heroFit");
+  const inner = $("heroInner");
+
+  const measure = () => {
+    root.style.setProperty("--vh", innerHeight + "px");
+    root.style.setProperty("--hdr", hdr.offsetHeight + "px");
+  };
+
+  const fitHero = () => {
+    const avail = fit.clientHeight;      // ruimte onder de header
+    const natural = inner.offsetHeight;  // natuurlijke hoogte, zonder transform
+    if (!avail || !natural) return;
+    const s = Math.min(1, avail / natural);
+    inner.style.transform = `translateY(-50%) scale(${s})`;
+  };
+
+  measure();
+  fitHero();
+  const ro = new ResizeObserver(() => { measure(); fitHero(); });
+  ro.observe(hdr);
+  ro.observe(fit);
+  ro.observe(inner);
+  addEventListener("resize", () => { measure(); fitHero(); });
+})();
+
 </script>
 </body>
 </html>
