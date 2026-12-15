@@ -43,8 +43,8 @@ nav a:hover,nav a[aria-current]{background:var(--yellow);color:var(--navy)}
 /* hero: countdown */
 .hero-fit{width:100%}
 .hero-inner{
-  --s:.52;   /* schaal cirkels: lager = kleiner */
-  --d:clamp(60px,min(calc((100cqw - 2rem) / 4 * var(--s)),calc(var(--avail) * .8)),480px); /* één cirkelmaat */
+  --s:.82;   /* schaal cirkels: lager = kleiner */
+  --d:clamp(90px,min(calc((100cqw - 2rem) / 4 * var(--s)),calc(var(--avail) * .8)),220px); /* één cirkelmaat */
   width:100%;padding:0 .25rem;
 }
 .hero-inner > #cd-title{margin:0 auto calc(var(--d) * .12);font-size:clamp(1rem,calc(var(--d) * .14),1.5rem)}
