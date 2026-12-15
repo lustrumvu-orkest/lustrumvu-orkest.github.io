@@ -56,6 +56,18 @@
       </article>
     </div>
   </section>
+
+  <section class="ig" aria-labelledby="ig-title">
+    <h2 id="ig-title">Volg ons op Instagram</h2>
+
+    <div class="carousel" id="carousel">
+      <button class="car-btn" id="carPrev" type="button" aria-label="Vorige post">‹</button>
+      <div class="car-track" id="carTrack"></div>
+      <button class="car-btn" id="carNext" type="button" aria-label="Volgende post">›</button>
+    </div>
+
+    <a class="ig-btn" data-ig target="_blank" rel="noopener">Naar ons Instagram-account</a>
+  </section>
 </main>
 
 <footer>© VU-Orkest · Lustrum 2027</footer>
@@ -63,7 +75,7 @@
 
 <script src="config.js"></script>
 <script>
-/* Test the present early with ?open, and the summer theme with ?theme=zomer */
+
 let FORCE_OPEN = false;
 const PASS_SALT = "vu-lustrum-2027";
 const PASS_HASH = "c34d12711b5ca88e948167319f148b2cbd4e039344ad5e28e87a9c7c683e5c9f";
@@ -201,6 +213,47 @@ function burst(){
   if (await sha256hex(pw) === PASS_HASH) FORCE_OPEN = true;
 })();
 
+/* Instagram: links invullen en posts als carrousel tonen */
+document.querySelectorAll("[data-ig]").forEach(a => a.href = INSTAGRAM_URL);
+
+(function(){
+  const track = $("carTrack");
+  const prev = $("carPrev");
+  const next = $("carNext");
+
+  if (!INSTAGRAM_POSTS.length){
+    $("carousel").hidden = true;
+    return;
+  }
+
+  INSTAGRAM_POSTS.forEach(url => {
+    const slide = document.createElement("div");
+    slide.className = "car-slide";
+
+    const bq = document.createElement("blockquote");
+    bq.className = "instagram-media";
+    bq.dataset.instgrmPermalink = url;   // geen data-instgrm-captioned = geen bijschrift
+    bq.dataset.instgrmVersion = "14";
+
+    slide.appendChild(bq);
+    track.appendChild(slide);
+  });
+
+  /* één post: geen knoppen nodig */
+  if (INSTAGRAM_POSTS.length < 2){
+    prev.hidden = true;
+    next.hidden = true;
+  }
+
+  const scrollByPage = dir => track.scrollBy({left: dir * track.clientWidth, behavior: "smooth"});
+  prev.addEventListener("click", () => scrollByPage(-1));
+  next.addEventListener("click", () => scrollByPage(1));
+
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.instagram.com/embed.js";
+  document.body.appendChild(s);
+})();
 </script>
 </body>
 </html>

@@ -14,6 +14,12 @@ const EVENTS = [
   // { name: "Gala", label: "Het lustrumgala is over", date: "2027-06-12T20:00:00+02:00" },
 ];
 
+/* Instagram */
+const INSTAGRAM_URL = "https://www.instagram.com/lustrumvuorkest";   // vervang door het echte account
+const INSTAGRAM_POSTS = [
+  "https://www.instagram.com/p/Dgcw4mLCDPA/"
+];
+
 /* Shown when every event in the list is over */
 const ALL_DONE_LABEL = "Feest!";
 const ONGOING_LABEL = "Het is nu bezig!";
