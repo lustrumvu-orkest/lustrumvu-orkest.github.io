@@ -1,42 +1,44 @@
-/* Define the color variables */
-:root {
-  --primary-color: #0277b3;
-  --text-color: #000000; /* Black */
-  --background-color: #ffffff; /* White */
+:root{
+  --red:#ff3b1f; --yellow:#f7de5a; --green:#9ccc33; --blue:#1a82c4; --pink:#ff9ccd;
+  --navy:#150a5c; --cream:#eee8dc;
+  --font:Arial,Helvetica,sans-serif;
 }
+/* Winter: navy page, cream text. Summer: the inverse. */
+[data-theme="winter"]{--bg:var(--navy);--fg:var(--cream);--bg2:var(--cream);--fg2:var(--navy)}
+[data-theme="zomer"]{--bg:var(--cream);--fg:var(--navy);--bg2:var(--navy);--fg2:var(--cream)}
 
-body {
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
-  background-color: var(--primary-color);
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  font-size: 2rem;
-}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:1.3rem;line-height:1.35;letter-spacing:-.02em;overflow-x:hidden;transition:background .4s,color .4s}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+h1,h2,h3{font-weight:400;letter-spacing:-.052em;line-height:.95;margin:0}
 
-nav ul {
-  background-color: var(--primary-color);
-  color: var(--background-color);
-  list-style: none;
-  padding: 0;
-  display: flex;
-  justify-content: center;
-}
+/* header */
+header{position:relative;text-align:center;padding:2.5rem 1rem 0}
+h1{font-size:clamp(2.6rem,9vw,6.5rem)}
+.slogan{display:block;margin-top:.8rem;font-size:clamp(1.2rem,3vw,1.8rem);font-style:italic;color:var(--yellow)}
+[data-theme="zomer"] .slogan{color:var(--red)}
+nav ul{list-style:none;display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;padding:0;margin:1.6rem 0 0}
+nav a{display:inline-block;padding:.3rem 1.1rem;border-radius:99px;text-decoration:none;font-size:1.15rem}
+nav a:hover,nav a[aria-current]{background:var(--yellow);color:var(--navy)}
+.theme{position:absolute;top:1rem;right:1rem;font:inherit;font-size:1rem;background:none;color:inherit;border:2px solid currentColor;border-radius:99px;padding:.2rem .9rem;cursor:pointer}
 
-nav li {
-  margin: 0 20px;
-}
+/* evenementenpagina */
+.events-page{max-width:720px;margin:0 auto;padding:3rem 1rem 4rem}
+.events-page .intro{margin:.8rem 0 2rem}
+.events{list-style:none;padding:0;margin:0;display:grid;gap:1rem}
+.event{display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem;align-items:center;padding:1.2rem 1.4rem;border-radius:1.2rem;background:var(--bg2);color:var(--fg2)}
+.event time{grid-column:1 / -1;font-style:italic;font-size:1.05rem}
+.event h3{font-size:1.9rem}
+.event .tag{font-size:.95rem;padding:.2rem .8rem;border-radius:99px;border:2px solid currentColor;white-space:nowrap}
+.event.next{outline:3px solid var(--pink);outline-offset:4px}
+.event.past{opacity:.55}
+.empty{font-style:italic}
 
-nav a {
-  color: var(--background-color);
-  text-decoration: none;
-  font-weight: bold;
-}
+footer{text-align:center;padding:2rem 1rem;background:var(--bg2);color:var(--fg2);font-size:1.1rem}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:10}
 
-.centered-text {
-  text-align: center;
+@media (prefers-reduced-motion:reduce){
+  .gift.ready,.card{animation:none}.lid{transition:none}html{scroll-behavior:auto}
 }

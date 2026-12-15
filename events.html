@@ -1,22 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl" data-theme="winter">
 <head>
-    <meta charset="UTF-8">
-    <title>Events</title>
-    <link rel="stylesheet" type="text/css" href="events.css">
-    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evenementen · Lustrum VU-Orkest 2027</title>
+<link rel="icon" type="image/x-icon" href="img/favicon.ico">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="centered-text">
-        <h1>Events</h1> 
-        <br>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="events.html">Events</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-    </div>
-    </html>
+
+<header>
+  <button class="theme" id="theme" type="button">Zomer</button>
+  <h1>LUSTRUM<br>VU-Orkest 2027</h1>
+  <span class="slogan">Feest!</span>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html" aria-current="page">Evenementen</a></li>
+      <li><a href="about.html">Over</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="events-page">
+  <section aria-labelledby="ev-title">
+    <h2 id="ev-title">Evenementen</h2>
+    <p class="intro">Alle momenten van het lustrumjaar op een rij.</p>
+    <ol class="events" id="events"></ol>
+    <p class="empty" id="empty" hidden>Er zijn nog geen evenementen gepland.</p>
+  </section>
+</main>
+
+<footer>© VU-Orkest · Lustrum 2027</footer>
+
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+
+/* thema: winter standaard, wisselen naar zomer */
+function setTheme(t){
+  root.dataset.theme = t;
+  $("theme").textContent = t === "winter" ? "Zomer" : "Winter";
+  $("theme").setAttribute("aria-label", t === "winter" ? "Schakel naar zomerthema" : "Schakel naar winterthema");
+}
+setTheme(new URLSearchParams(location.search).get("theme") === "zomer" ? "zomer" : "winter");
+$("theme").addEventListener("click", () => setTheme(root.dataset.theme === "winter" ? "zomer" : "winter"));
+
+/* evenementen uit config.js, op datum gesorteerd */
+const now = Date.now();
+const list = EVENTS
+  .map(e => ({ name: e.name || e.label, at: new Date(e.date) }))
+  .sort((a, b) => a.at - b.at);
+const nextIndex = list.findIndex(e => e.at - now > 0);
+const fmt = new Intl.DateTimeFormat("nl-NL", {
+  weekday:"long", day:"numeric", month:"long", year:"numeric", hour:"2-digit", minute:"2-digit"
+});
+
+if (!list.length) $("empty").hidden = false;
+
+list.forEach((e, i) => {
+  const past = e.at - now <= 0;
+  const isNext = i === nextIndex;
+
+  const li = document.createElement("li");
+  li.className = "event" + (past ? " past" : "") + (isNext ? " next" : "");
+
+  const time = document.createElement("time");
+  time.dateTime = e.at.toISOString();
+  time.textContent = fmt.format(e.at);
+
+  const name = document.createElement("h3");
+  name.textContent = e.name;
+
+  const tag = document.createElement("span");
+  tag.className = "tag";
+  tag.textContent = past ? "Voorbij" : (isNext ? "Eerstvolgende" : "Gepland");
+
+  li.append(time, name, tag);
+  $("events").appendChild(li);
+});
+</script>
+</body>
+</html>

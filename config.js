@@ -6,9 +6,10 @@
    hasn't happened yet. To change it, edit a date or add a line.
    Format: "YYYY-MM-DDTHH:MM:SS+01:00" (+01:00 in winter, +02:00 in summer) */
 const EVENTS = [
-  { label: "Het lustrum begint over", date: "2027-01-01T00:00:00+01:00" },
-  // { label: "The first concert starts in", date: "2027-03-20T20:00:00+01:00" },
-  // { label: "The lustrum gala starts in", date: "2027-06-12T20:00:00+02:00" },
+  { name: "Nieuwjaarskado", label: "Het lustrum begint over", date: "2027-01-01T00:00:00+01:00" },
+  // { name: "Eerste concert", label: "Het eerste concert begint over", date: "2027-03-20T20:00:00+01:00" },
+  // { name: "Amsterdam concert", label: "Het eerste concert begint over", date: "2027-03-20T20:00:00+01:00" },
+  // { name: "Gala", label: "Het lustrumgala begint over", date: "2027-06-12T20:00:00+02:00" },
 ];
 
 /* Shown when every event in the list is over */

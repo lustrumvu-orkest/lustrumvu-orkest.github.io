@@ -69,7 +69,7 @@
 <script src="config.js"></script>
 <script>
 /* Test the present early with ?open, and the summer theme with ?theme=zomer */
-const FORCE_OPEN = tmp;
+const FORCE_OPEN = new URLSearchParams(location.search).has("open");
 const PRESENT_AT = new Date(PRESENT_DATE);
 const EVENT_LIST = EVENTS.map(e => ({ label: e.label, at: new Date(e.date) }));
 const DONE = {};
