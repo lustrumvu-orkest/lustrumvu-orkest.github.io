@@ -1,7 +1,7 @@
 :root{
   --red:#ff3b1f; --yellow:#f7de5a; --green:#9ccc33; --blue:#1a82c4; --pink:#ff9ccd;
   --navy:#150a5c; --cream:#eee8dc;
-  --font:Arial,Helvetica,sans-serif;
+  --font:'Old Standard TT',Georgia,"Times New Roman",serif;
 }
 /* Winter: navy page, cream text. Summer: the inverse. */
 [data-theme="winter"]{--bg:var(--navy);--fg:var(--cream);--bg2:var(--cream);--fg2:var(--navy)}
