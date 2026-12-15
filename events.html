@@ -46,36 +46,53 @@ function setTheme(t){
 setTheme(new URLSearchParams(location.search).get("theme") === "zomer" ? "zomer" : "winter");
 $("theme").addEventListener("click", () => setTheme(root.dataset.theme === "winter" ? "zomer" : "winter"));
 
-/* evenementen uit config.js, op datum gesorteerd */
+/* evenementen uit config.js, op startdatum gesorteerd */
 const now = Date.now();
 const list = EVENTS
-  .map(e => ({ name: e.name || e.label, at: new Date(e.date) }))
-  .sort((a, b) => a.at - b.at);
-const nextIndex = list.findIndex(e => e.at - now > 0);
+  .map(e => {
+    const start = new Date(e.date);
+    return { name: e.name || e.label, start, end: new Date(e.end || e.date) };
+  })
+  .sort((a, b) => a.start - b.start);
+
+/* eerstvolgende = eerste evenement dat nog niet voorbij is (ook als het nu bezig is) */
+const nextIndex = list.findIndex(e => e.end - now > 0);
 
 const MONTHS = ["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
 const dayFmt  = new Intl.DateTimeFormat("nl-NL", { weekday:"long", day:"numeric", month:"long", year:"numeric" });
 const timeFmt = new Intl.DateTimeFormat("nl-NL", { hour:"2-digit", minute:"2-digit" });
+const sameDay = (a, b) => a.toDateString() === b.toDateString();
 
 if (!list.length) $("empty").hidden = false;
 
 list.forEach((e, i) => {
-  const past = e.at - now <= 0;
+  const multi = !sameDay(e.start, e.end);
+  const past = e.end - now <= 0;
+  const live = !past && e.start - now <= 0;
   const isNext = i === nextIndex;
 
   const li = document.createElement("li");
-  li.className = "event" + (past ? " past" : "") + (isNext ? " next" : "");
+  li.className = "event" + (past ? " past" : "") + (isNext ? " next" : "") + (live ? " live" : "");
 
-  /* datumbadge */
+  /* datumbadge: bij een range dagnummers en maand(en) */
   const badge = document.createElement("div");
-  badge.className = "badge";
+  badge.className = "badge" + (multi ? " range" : "");
   badge.setAttribute("aria-hidden", "true");
   const day = document.createElement("span");
   day.className = "day";
-  day.textContent = e.at.getDate();
   const mon = document.createElement("span");
   mon.className = "mon";
-  mon.textContent = MONTHS[e.at.getMonth()];
+
+  if (!multi){
+    day.textContent = e.start.getDate();
+    mon.textContent = MONTHS[e.start.getMonth()];
+  } else if (e.start.getMonth() === e.end.getMonth()){
+    day.textContent = `${e.start.getDate()}–${e.end.getDate()}`;
+    mon.textContent = MONTHS[e.start.getMonth()];
+  } else {
+    day.textContent = e.start.getDate();
+    mon.textContent = `${MONTHS[e.start.getMonth()]}–${MONTHS[e.end.getMonth()]}`;
+  }
   badge.append(day, mon);
 
   /* tekst */
@@ -86,12 +103,14 @@ list.forEach((e, i) => {
   name.textContent = e.name;
 
   const time = document.createElement("time");
-  time.dateTime = e.at.toISOString();
-  time.textContent = `${dayFmt.format(e.at)}, ${timeFmt.format(e.at)} uur`;
+  time.dateTime = e.start.toISOString();
+  time.textContent = multi
+    ? `${dayFmt.format(e.start)} t/m ${dayFmt.format(e.end)}`
+    : `${dayFmt.format(e.start)}, ${timeFmt.format(e.start)} uur`;
 
   const tag = document.createElement("span");
   tag.className = "tag";
-  tag.textContent = past ? "Voorbij" : (isNext ? "Eerstvolgende" : "Gepland");
+  tag.textContent = past ? "Voorbij" : live ? "Nu bezig" : (isNext ? "Eerstvolgende" : "Gepland");
 
   body.append(name, time, tag);
   li.append(badge, body);

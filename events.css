@@ -52,6 +52,11 @@ nav a:hover,nav a[aria-current]{background:var(--yellow);color:var(--navy)}
 .badge .day{font-size:2.2rem;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .badge .mon{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem}
 
+/* range-badge: twee dagnummers passen niet in het grote lettertype */
+.badge.range .day{font-size:1.6rem}
+
+/* nu bezig */
+.event.live .tag{background:var(--red);color:var(--cream);border-color:var(--red)}
 /* tekst */
 .event-body{flex:1;min-width:0}
 .event h3{font-size:2rem;margin-bottom:.4rem}
@@ -78,3 +83,4 @@ footer{text-align:center;padding:2rem 1rem;background:var(--bg2);color:var(--fg2
   .badge .day{font-size:1.8rem}
   .event h3{font-size:1.6rem}
 }
+

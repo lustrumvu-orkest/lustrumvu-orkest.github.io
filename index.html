@@ -71,7 +71,11 @@
 /* Test the present early with ?open, and the summer theme with ?theme=zomer */
 const FORCE_OPEN = new URLSearchParams(location.search).has("open");
 const PRESENT_AT = new Date(PRESENT_DATE);
-const EVENT_LIST = EVENTS.map(e => ({ label: e.label, at: new Date(e.date) }));
+const EVENT_LIST = EVENTS.map(e => ({
+  label: e.label,
+  at: new Date(e.date),
+  end: new Date(e.end || e.date)
+}));
 const DONE = {};
 
 const $ = id => document.getElementById(id);
@@ -120,12 +124,14 @@ function tick(){
   const next = nextEvent(now);
 
   if (next){
-    if (next !== shown){
-      shown = next;
-      $("cd-title").textContent = next.label;
+    const live = next.at - now <= 0;               // al begonnen, nog niet afgelopen
+    const key = next.label + (live ? "-live" : "");
+    if (key !== shown){
+      shown = key;
+      $("cd-title").textContent = live ? ONGOING_LABEL : next.label;
       $("when").textContent = next.at.toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
     }
-    const a = parts(next.at - now);
+    const a = parts((live ? next.end : next.at) - now);
     $("d").textContent = a.d; $("h").textContent = pad(a.h); $("m").textContent = pad(a.m); $("s").textContent = pad(a.s);
   } else if (shown !== DONE){
     shown = DONE;

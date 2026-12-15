@@ -10,11 +10,13 @@ const EVENTS = [
   { name: "Nieuwjaarsborrel", label: "De nieuwjaarsborrel is over", date: "2027-01-06T22:30:00+01:00" },
   { name: "Concert Leiden", label: "Het concert in Leiden is over", date: "2027-02-01T20:00:00+01:00" },
   { name: "Concert Amsterdam", label: "Het concert in Amsterdam is over", date: "2027-02-03T20:00:00+01:00" },
+  { name: "Tournee", label: "De tournee begint over", date: "2027-07-05T20:00:00+01:00", end: "2027-07-15T00:00:00+01:00" },
   // { name: "Gala", label: "Het lustrumgala is over", date: "2027-06-12T20:00:00+02:00" },
 ];
 
 /* Shown when every event in the list is over */
 const ALL_DONE_LABEL = "Feest!";
+const ONGOING_LABEL = "Het is nu bezig!";
 
 /* When the New Year's present can be opened */
 const PRESENT_DATE = "2027-01-01T00:00:00+01:00";
