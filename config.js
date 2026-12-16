@@ -18,7 +18,7 @@ const EVENTS = [
       name: 
       "Nieuwjaarsdiner", 
       label: "Het nieuwjaarsdiner is over", 
-      date: "2027-01-15T19:00:00+01:00" },
+      date: "2027-01-16T19:00:00+01:00" },
    { 
       name: "Concert Leiden", 
       label: "Het concert in Leiden is over", 
