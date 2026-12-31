@@ -62,9 +62,10 @@ async function sha256hex(s){
 }
 
 const KAART_HTML = `
-  <h2>Gelukkig nieuwjaar <br> VU-Orkest!</h2>
-  <p>Dit is ons lustrumjaar. We kijken er enorm naar uit om er een groot feest van te maken.</p>
-  <p>Op 15 mei is ons Gala, dat had je natuurlijk al in de agenda staan. 
+  <h2>Gelukkig nieuwjaar, <br> VU-Orkest!</h2>
+  <p>Ons lustrumjaar is begonnen. Dit jaar bestaan we 65 jaar!
+We kijken er enorm naar uit om er een groot feest van te maken.</p>
+  <p>Op 15 mei is ons lustrumgala, dat had je natuurlijk al in de agenda staan. 
   Nu mogen we bekendmaken dat dit zal plaatsvinden bij Pllek in Amsterdam!
   We hopen jullie daar te zien. </p>
   <p class="slogan">Feest!</p>
@@ -164,12 +165,15 @@ gift.addEventListener("click", () => {
   gift.classList.remove("ready"); gift.classList.add("open");
   gift.setAttribute("aria-label","Nieuwjaarskado, geopend");
   setTimeout(() => {
-    $("kaartInhoud").innerHTML = KAART_HTML;
-    $("cardWrap").classList.add("show");
-  }, 500);
+  $("kaartInhoud").innerHTML = KAART_HTML;
+  $("cardWrap").classList.add("show");
+  strooiConfetti();
+   }, 500);
   burst();
 });
 
+$("flipBtn").addEventListener("click", () => $("flip").classList.toggle("flipped"));
+$("unflipBtn").addEventListener("click", () => $("flip").classList.remove("flipped"));
 /* confetti burst: round dots, like the logo */
 const cv = $("confetti"), cx = cv.getContext("2d");
 function size(){ cv.width = innerWidth; cv.height = innerHeight; }
@@ -284,6 +288,20 @@ document.querySelectorAll("[data-ig]").forEach(a => a.href = INSTAGRAM_URL);
   addEventListener("resize", () => { setVh(); fitContent(); });
 })();
 
+function strooiConfetti(){
+  document.querySelectorAll(".flip .face").forEach(kant => {
+    kant.querySelectorAll(".confetti-piece").forEach(el => el.remove());
+    for (let i = 0; i < 60; i++){
+      const stuk = document.createElement("span");
+      stuk.className = "confetti-piece";
+      stuk.style.left = Math.random() * 100 + "%";
+      stuk.style.background = COLORS[i % COLORS.length];
+      stuk.style.animationDuration = (5 + Math.random() * 4) + "s";
+      stuk.style.animationDelay = (-Math.random() * 6) + "s";
+      kant.appendChild(stuk);
+    }
+  });
+}
 
 /* Hero: meet alleen de header en de schermhoogte; de maten doet de CSS */
 (function(){

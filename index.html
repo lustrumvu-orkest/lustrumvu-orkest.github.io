@@ -56,7 +56,21 @@
           </button>
 
           <div class="card-wrap" id="cardWrap">
-            <article class="card" id="kaartInhoud"></article>
+          <div class="flip" id="flip">
+
+            <!-- voorkant: de plaatjes + het hoekje -->
+            <div class="face front">
+              <img src="img/img1.jpg" alt="">
+              <img src="img/img2.jpg" alt="">
+              <button class="corner" id="flipBtn" type="button">Klik hier om het kaartje om te draaien</button>
+            </div>
+
+            <!-- achterkant: terugdraaiknop + tekst -->
+            <div class="face back">
+              <button class="unflip" id="unflipBtn" type="button">Draai het kaartje terug</button>
+              <div id="kaartInhoud"></div>
+            </div>
+
           </div>
         </div>
 
