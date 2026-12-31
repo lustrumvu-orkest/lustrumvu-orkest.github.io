@@ -16,29 +16,40 @@ h2{font-size:clamp(2.2rem,4vw,3.8rem);margin-bottom:.4rem}
 header{position:relative;text-align:center;padding:2.5rem 1rem 0}
 .theme{position:absolute;top:1rem;right:1rem;font:inherit;font-size:1rem;background:none;color:inherit;border:2px solid currentColor;border-radius:99px;padding:.2rem .9rem;cursor:pointer}
 .slogan{display:block;margin-top:.8rem;font-size:clamp(1.2rem,3vw,1.8rem);font-style:italic;color:var(--yellow)}
-[data-theme="zomer"] .slogan,[data-theme="zomer"] .card .slogan{color:var(--red)}
+[data-theme="zomer"] .slogan{color:var(--red)}
 nav ul{list-style:none;display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;padding:0;margin:1.6rem 0 0}
 nav a{display:inline-block;padding:.3rem 1.1rem;border-radius:99px;text-decoration:none;font-size:1.15rem}
 nav a:hover,nav a[aria-current]{background:var(--yellow);color:var(--navy)}
 
-/* secties: sticky stapel, elk precies schermhoogte */
-.hero,.gift-section,.ig{position:sticky;top:0;height:100svh;height:var(--vh,100svh);border-radius:2.5rem 2.5rem 0 0;overflow:hidden;isolation:isolate}
-.hero{z-index:1;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0;container-type:inline-size;
+/* secties: sticky stapel, geen schaling; ze groeien mee met hun inhoud */
+.hero,.gift-section,.ig{position:sticky;top:0;border-radius:2.5rem 2.5rem 0 0;overflow:hidden;isolation:isolate}
+
+.hero{
+  z-index:1;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0;container-type:inline-size;
   --avail:calc(var(--vh,100svh) - var(--hdr,0px));  /* ruimte onder de header */
   --gapx:clamp(.6rem,1.2vw,1.2rem);                   /* ruimte tussen cirkels */
-  height:var(--avail)}
-.gift-section{z-index:2;--c:var(--bg2);background-color:var(--c);color:var(--fg2)}
-.ig{z-index:3;--c:var(--bg);background-color:var(--c);color:var(--fg);display:flex;flex-direction:column;padding:2.5rem 1rem 0}
+  height:var(--avail)
+}
+.gift-section{
+  z-index:2;--c:var(--bg2);background-color:var(--c);color:var(--fg2);
+  min-height:var(--vh,100svh);height:auto;
+  display:flex;flex-direction:column;justify-content:center;padding:2.5rem 1rem;
+}
+.ig{
+  z-index:3;--c:var(--bg);background-color:var(--c);color:var(--fg);
+  min-height:var(--vh,100svh);height:auto;
+  display:flex;flex-direction:column;padding:2.5rem 1rem 0;
+}
 
 /* kadootjes-patroon, fade in het midden */
 .gift-section,.ig{background-image:url("img/bg.svg");background-size:80%;background-repeat:repeat}
 .gift-section::before,.ig::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(ellipse at center,var(--c) 0%,color-mix(in srgb,var(--c) 80%,transparent) 45%,transparent 100%)}
 
-/* schaal-containers */
-.gift-fit,.ig-fit{position:relative;z-index:1;width:100%;height:100%;max-width:900px;margin:0 auto}
-.ig-fit{flex:1 1 0;min-height:0;height:auto}
-.gift-inner,.ig-inner{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);padding:0 1rem;text-align:center}
+/* containers: gecentreerd, begrensd in breedte */
+.gift-fit,.ig-fit{position:relative;z-index:1;width:100%;max-width:900px;margin:0 auto}
+.ig-fit{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
+.gift-inner,.ig-inner{position:relative;width:100%;text-align:center;padding:0 1rem}
 
 /* hero: countdown */
 .hero-fit{width:100%}
@@ -92,79 +103,56 @@ nav a:hover,nav a[aria-current]{background:var(--yellow);color:var(--navy)}
 .hint{font-style:italic;min-height:1.4em;margin:.4rem 0 0}
 @keyframes wiggle{0%,100%{transform:translateX(-50%) rotate(0)}10%{transform:translateX(-50%) rotate(-4deg)}20%{transform:translateX(-50%) rotate(4deg)}30%{transform:translateX(-50%) rotate(-3deg)}40%{transform:translateX(-50%) rotate(0)}}
 
-/* kaartje */
+/* kaartje: wrapper blijft gecentreerd, alleen het kaartje (.flip) animeert */
 .card-wrap{display:none;position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:min(92vw,540px);z-index:5;perspective:1200px}
 .card-wrap.show{display:block}
-.card{position:relative;background:var(--bg);color:var(--fg);border-radius:1.5rem;padding:2.4rem 2rem 2rem;text-align:left;transform-origin:top center;animation:unfold .9s cubic-bezier(.2,.9,.3,1.1) both;overflow:hidden}
-.card::before{content:"";position:absolute;top:-34px;right:-34px;width:110px;height:110px;border-radius:50%;background:var(--yellow)}
-.card::after{content:"";position:absolute;top:50px;right:46px;width:46px;height:46px;border-radius:50%;background:var(--pink)}
-.card h3{font-size:2.6rem;margin-bottom:.8rem;max-width:11ch}
-.card .slogan{color:var(--yellow);margin-top:1.4rem}
-@keyframes unfold{from{transform:rotateX(-90deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
-.card h2 {
-  font-size: 2.6rem;
-  margin-bottom: .8rem;
-}
-
-
-/* kaartje: voor- en achterkant die omdraaien */
-.card-wrap{display:none;position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:min(92vw,540px);z-index:5;perspective:1200px}
-.card-wrap.show{display:block;animation:unfold .9s cubic-bezier(.2,.9,.3,1.1) both}
+.card-wrap.show .flip{animation:unfold .9s cubic-bezier(.2,.9,.3,1.1)}
 @keyframes unfold{
-  from{transform:translate(-50%,-50%) rotateX(-90deg) scale(.6);opacity:0}
-  to{transform:translate(-50%,-50%);opacity:1}
+  from{transform:rotateX(-90deg) scale(.6);opacity:0}
+  to{transform:none;opacity:1}
 }
 
 .flip{display:grid;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.8,.3,1)}
 .flip.flipped{transform:rotateY(180deg)}
 
-
+/* beide kanten: zelfde plek in het grid, overflow verborgen zodat confetti netjes wordt afgeknipt */
 .face{
-  grid-area:1/1;position:relative;
+  grid-area:1/1;position:relative;overflow:hidden;
+  border-radius:1.5rem;background:var(--bg);color:var(--fg);
   backface-visibility:hidden;-webkit-backface-visibility:hidden;
   transform:translateZ(0);-webkit-transform:translateZ(0);
-  border-radius:1.5rem;background:var(--bg);color:var(--fg);
 }
-.face.front{display:grid;grid-template-columns:1fr 1fr;height:340px;gap:4px;overflow:hidden}
-.face.front img{width:100%;height:100%;object-fit:cover;display:block}
-/* hoekje rechtsonder */
-.corner{position:absolute;right:0;bottom:0;max-width:70%;padding:.6rem 1.1rem .6rem 1.4rem;border:0;border-top-left-radius:1.2rem;background:var(--yellow);color:var(--navy);font:inherit;font-size:.95rem;line-height:1.1;text-align:left;cursor:pointer;box-shadow:-3px -3px 10px rgba(0,0,0,.15)}
-.corner:hover{background:var(--pink)}
 
-.face.front{visibility:visible}
-.flip.flipped .face.front{visibility:hidden;transition:visibility 0s .4s}
-.flip:not(.flipped) .face.back{visibility:hidden;transition:visibility 0s .4s}
+/* voorkant */
+.face.front{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:340px}
+.face.front img{width:100%;height:100%;object-fit:cover;display:block}
+
 /* achterkant */
 .face.back{transform:rotateY(180deg);-webkit-transform:rotateY(180deg);padding:2.2rem 2rem 3.4rem;text-align:left}
+.face.back #kaartInhoud{position:relative;z-index:2}
 .face.back h2{font-size:2.4rem;margin-bottom:.8rem}
 .face.back .slogan{color:var(--yellow);margin-top:1.2rem}
 [data-theme="zomer"] .face.back .slogan{color:var(--red)}
 
-/* tekst en knop op de achterkant liggen boven de confetti */
-.face.back #kaartInhoud{position:relative;z-index:1}
-.face.back .unflip{z-index:2}
-.face.back .confetti-piece{z-index:0;opacity:.7}
-
-@media (prefers-reduced-motion:reduce){
-  .card-wrap.show{animation:none}
-  .flip{transition:none}
-  .confetti-piece{animation:none;display:none}
+/* knoppen rechtsonder, zelfde stijl op beide kanten */
+.corner,.unflip{
+  position:absolute;right:0;bottom:0;z-index:4;max-width:70%;
+  padding:.6rem 1.1rem .6rem 1.4rem;border:0;border-top-left-radius:1.2rem;
+  background:var(--yellow);color:var(--navy);font:inherit;font-size:.95rem;line-height:1.1;text-align:left;
+  cursor:pointer;box-shadow:-3px -3px 10px rgba(0,0,0,.15)
 }
+.corner:hover,.unflip:hover{background:var(--pink)}
 
-/* terugdraaiknop, midden bovenaan */
-.face.back{padding-top:2.2rem;padding-bottom:3.4rem}
-.unflip{position:absolute;right:0;bottom:0;z-index:2;max-width:70%;padding:.6rem 1.1rem .6rem 1.4rem;border:0;border-top-left-radius:1.2rem;background:var(--yellow);color:var(--navy);font:inherit;font-size:.95rem;line-height:1.1;text-align:left;cursor:pointer;box-shadow:-3px -3px 10px rgba(0,0,0,.15)}
-.unflip:hover{background:var(--pink)}
-/* confetti op de voorkant */
-.confetti-piece{position:absolute;top:-14px;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:1;animation:dwarrel linear infinite}
-.corner{z-index:2}
-@keyframes dwarrel{
-  0%{transform:translateY(0) rotate(0)}
-  100%{transform:translateY(360px) rotate(360deg)}
+/* de kant die niet zichtbaar hoort te zijn, verbergen na de draai */
+.flip.flipped .face.front{visibility:hidden;transition:visibility 0s .4s}
+.flip:not(.flipped) .face.back{visibility:hidden;transition:visibility 0s .4s}
+
+/* confetti op beide kanten */
+.confetti-piece{
+  position:absolute;top:-14px;width:8px;height:8px;border-radius:50%;
+  pointer-events:none;z-index:1;animation:dwarrel linear infinite;
 }
-
-.confetti-piece{position:absolute;top:-14px;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:3;animation:dwarrel linear infinite}
-.corner{z-index:4}
+.face.back .confetti-piece{opacity:.7}
 @keyframes dwarrel{
   0%{transform:translateY(0) rotate(0)}
   100%{transform:translateY(360px) rotate(360deg)}
@@ -173,7 +161,11 @@ nav a:hover,nav a[aria-current]{background:var(--yellow);color:var(--navy)}
 /* instagram */
 .ig-btn{display:inline-block;margin-top:1rem;padding:.6rem 1.4rem;border-radius:99px;background:var(--pink);color:var(--navy);text-decoration:none}
 .carousel{display:flex;align-items:center;gap:.8rem;width:100%;max-width:760px;margin:1.2rem auto 0}
-.car-track{flex:1;min-width:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car-track{
+  flex:1;min-width:0;display:flex;overflow-x:auto;
+  scroll-snap-type:x proximity;overscroll-behavior-x:contain;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch
+}
 .car-track::-webkit-scrollbar{display:none}
 .car-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;justify-content:center}
 .car-slide blockquote{width:100%!important;max-width:600px!important;min-width:0!important;margin:0 auto!important}
@@ -186,28 +178,23 @@ footer{text-align:center;padding:2rem 1rem;background:var(--bg2);color:var(--fg2
 .ig > footer{flex:0 0 auto;position:relative;z-index:1;background:none;color:inherit;padding:1rem 0 1.2rem;font-size:1rem}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:10}
 
-@media (prefers-reduced-motion:reduce){
-  .gift.ready,.card{animation:none}
-  .lid{transition:none}
-  html{scroll-behavior:auto}
-}
-
+/* telefoon */
 @media (max-width:600px){
+  .face.front{height:280px}
   .face.back{padding:2.6rem 1.2rem 3.4rem}
   .face.back h2{font-size:1.9rem}
   .face.back p{font-size:1rem}
-  .face.front{height:280px}
-}
-
-@media (max-width:600px){
   .carousel{gap:0;max-width:100%}
   .car-btn{display:none}
   .car-track{width:100%}
   .car-slide blockquote{max-width:100%!important}
 }
 
-@media (max-width:600px){
-  .ig,.gift-section{height:auto;min-height:100svh}
-  .ig-fit,.gift-fit{height:auto}
-  .ig-inner,.gift-inner{position:relative;top:auto;left:auto;right:auto;transform:none;padding:2rem 1rem}
+@media (prefers-reduced-motion:reduce){
+  .gift.ready{animation:none}
+  .card-wrap.show .flip{animation:none}
+  .flip{transition:none}
+  .confetti-piece{display:none}
+  .lid{transition:none}
+  html{scroll-behavior:auto}
 }
