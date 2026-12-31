@@ -53,10 +53,10 @@ const PRESENT_DATE = "2027-01-01T00:00:00+01:00";
 
 const KAART_HTML = `
   <h2>Gelukkig nieuwjaar, <br> VU-Orkest!</h2>
-  <p>Ons lustrumjaar is begonnen. Dit jaar bestaan we 65 jaar!
+  <p>Ons lustrumjaar is begonnen. Dit jaar bestaan we <b>65 jaar</b>!
 We kijken er enorm naar uit om er een groot feest van te maken.</p>
-  <p>Op 15 mei is ons lustrumgala, dat had je natuurlijk al in de agenda staan. 
-  Nu mogen we bekendmaken dat dit zal plaatsvinden bij Pllek in Amsterdam!
+  <p>Op <b>15 mei is ons lustrumgala</b>, dat had je natuurlijk al in de agenda staan. 
+  Nu mogen we bekendmaken dat dit zal plaatsvinden bij <b>Pllek in Amsterdam</b>!
   We hopen jullie daar te zien. </p>
   <p class="slogan">Feest!</p>
   <p>The Lustrumcommissie</p>
