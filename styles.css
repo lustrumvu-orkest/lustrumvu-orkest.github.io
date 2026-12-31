@@ -101,6 +101,10 @@ nav a:hover,nav a[aria-current]{background:var(--yellow);color:var(--navy)}
 .card h3{font-size:2.6rem;margin-bottom:.8rem;max-width:11ch}
 .card .slogan{color:var(--yellow);margin-top:1.4rem}
 @keyframes unfold{from{transform:rotateX(-90deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.card h2 {
+  font-size: 2.6rem;
+  margin-bottom: .8rem;
+}
 
 /* instagram */
 .ig-btn{display:inline-block;margin-top:1rem;padding:.6rem 1.4rem;border-radius:99px;background:var(--pink);color:var(--navy);text-decoration:none}
