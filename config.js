@@ -251,12 +251,13 @@ document.querySelectorAll("[data-ig]").forEach(a => a.href = INSTAGRAM_URL);
   const setVh = () => document.documentElement.style.setProperty("--vh", innerHeight + "px");
 
   const fitContent = () => {
-    const avail = fit.clientHeight;      // beschikbare hoogte
-    const natural = inner.offsetHeight;  // natuurlijke hoogte, negeert transforms
-    if (!avail || !natural) return;
-    const s = Math.min(1, avail / natural);
-    inner.style.transform = `translateY(-50%) scale(${s})`;
-  };
+   if (innerWidth < 600){ inner.style.transform = ""; return; }  // op telefoon niet schalen
+   const avail = fit.clientHeight;
+   const natural = inner.offsetHeight;
+   if (!avail || !natural) return;
+   const s = Math.min(1, avail / natural);
+   inner.style.transform = `translateY(-50%) scale(${s})`;
+};
 
   setVh();
   fitContent();

@@ -198,3 +198,16 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:10}
   .face.back p{font-size:1rem}
   .face.front{height:280px}
 }
+
+@media (max-width:600px){
+  .carousel{gap:0;max-width:100%}
+  .car-btn{display:none}
+  .car-track{width:100%}
+  .car-slide blockquote{max-width:100%!important}
+}
+
+@media (max-width:600px){
+  .ig,.gift-section{height:auto;min-height:100svh}
+  .ig-fit,.gift-fit{height:auto}
+  .ig-inner,.gift-inner{position:relative;top:auto;left:auto;right:auto;transform:none;padding:2rem 1rem}
+}
