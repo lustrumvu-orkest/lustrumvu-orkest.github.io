@@ -289,18 +289,21 @@ document.querySelectorAll("[data-ig]").forEach(a => a.href = INSTAGRAM_URL);
 })();
 
 function strooiConfetti(){
+  const aantal = 80
   document.querySelectorAll(".flip .face").forEach(kant => {
     kant.querySelectorAll(".confetti-piece").forEach(el => el.remove());
-    for (let i = 0; i < 60; i++){
+    for (let i = 0; i < aantal; i++){
       const stuk = document.createElement("span");
       stuk.className = "confetti-piece";
       stuk.style.left = Math.random() * 100 + "%";
       stuk.style.background = COLORS[i % COLORS.length];
-      stuk.style.animationDuration = (5 + Math.random() * 4) + "s";
+      stuk.style.animationDuration = (6 + Math.random() * 4) + "s";
       stuk.style.animationDelay = (-Math.random() * 6) + "s";
       kant.appendChild(stuk);
     }
   });
+  /* na 20 seconden stoppen, dat scheelt veel rekenwerk op een telefoon */
+  setTimeout(() => document.querySelectorAll(".confetti-piece").forEach(el => el.remove()), 20000);
 }
 
 /* Hero: meet alleen de header en de schermhoogte; de maten doet de CSS */

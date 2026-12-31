@@ -106,7 +106,6 @@ nav a:hover,nav a[aria-current]{background:var(--yellow);color:var(--navy)}
   margin-bottom: .8rem;
 }
 
-.face{position:relative}
 
 /* kaartje: voor- en achterkant die omdraaien */
 .card-wrap{display:none;position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:min(92vw,540px);z-index:5;perspective:1200px}
@@ -116,21 +115,27 @@ nav a:hover,nav a[aria-current]{background:var(--yellow);color:var(--navy)}
   to{transform:translate(-50%,-50%);opacity:1}
 }
 
-.flip{display:grid;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.8,.3,1)}
+.flip{display:grid;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.8,.3,1)}
 .flip.flipped{transform:rotateY(180deg)}
 
-.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:1.5rem;overflow:hidden;background:var(--bg);color:var(--fg)}
 
-/* voorkant */
-.face.front{position:relative;display:grid;grid-template-columns:1fr 1fr;height:340px;gap:4px;background:var(--bg)}
+.face{
+  grid-area:1/1;position:relative;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transform:translateZ(0);-webkit-transform:translateZ(0);
+  border-radius:1.5rem;background:var(--bg);color:var(--fg);
+}
+.face.front{display:grid;grid-template-columns:1fr 1fr;height:340px;gap:4px;overflow:hidden}
 .face.front img{width:100%;height:100%;object-fit:cover;display:block}
-
 /* hoekje rechtsonder */
 .corner{position:absolute;right:0;bottom:0;max-width:70%;padding:.6rem 1.1rem .6rem 1.4rem;border:0;border-top-left-radius:1.2rem;background:var(--yellow);color:var(--navy);font:inherit;font-size:.95rem;line-height:1.1;text-align:left;cursor:pointer;box-shadow:-3px -3px 10px rgba(0,0,0,.15)}
 .corner:hover{background:var(--pink)}
 
+.face.front{visibility:visible}
+.flip.flipped .face.front{visibility:hidden;transition:visibility 0s .4s}
+.flip:not(.flipped) .face.back{visibility:hidden;transition:visibility 0s .4s}
 /* achterkant */
-.face.back{transform:rotateY(180deg);padding:2.2rem 2rem 2rem;text-align:left;overflow:auto;max-height:min(70vh,520px)}
+.face.back{transform:rotateY(180deg);-webkit-transform:rotateY(180deg);padding:2.2rem 2rem 3.4rem;text-align:left}
 .face.back h2{font-size:2.4rem;margin-bottom:.8rem}
 .face.back .slogan{color:var(--yellow);margin-top:1.2rem}
 [data-theme="zomer"] .face.back .slogan{color:var(--red)}
@@ -185,4 +190,11 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:10}
   .gift.ready,.card{animation:none}
   .lid{transition:none}
   html{scroll-behavior:auto}
+}
+
+@media (max-width:600px){
+  .face.back{padding:2.6rem 1.2rem 3.4rem}
+  .face.back h2{font-size:1.9rem}
+  .face.back p{font-size:1rem}
+  .face.front{height:280px}
 }
